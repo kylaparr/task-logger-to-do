@@ -45,4 +45,17 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+        // A User has many ParentData
+    public function parentData()
+    {
+        return $this->hasMany(ParentData::class);
+    }
+
+    // A User has many Tasks
+    public function tasks()
+    {
+        return $this->hasMany(Task::class);
+    }
+
+    
 }
