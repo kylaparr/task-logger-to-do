@@ -1,29 +1,29 @@
-// resources/js/Pages/Dashboard.jsx
-import { Link } from '@inertiajs/react';
+import AdminLayout from '@/Layouts/AdminLayout';
 
 export default function Dashboard() {
     return (
-        <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-r from-pink-400 via-pink-300 to-pink-200 text-white p-10">
-            <h1 className="text-5xl font-extrabold mb-6 drop-shadow-lg">
-                Welcome to Your Dashboard
-            </h1>
-            <p className="text-lg mb-10 text-white/80">
-                This is your starting point for all the tasks.
-            </p>
-            <div className="flex gap-4">
-                <Link
-                    href="/"
-                    className="px-6 py-3 rounded-full bg-white/20 hover:bg-white/30 transition"
-                >
-                    Go to Welcome
-                </Link>
-                <Link
-                    href="#"
-                    className="px-6 py-3 rounded-full bg-white/20 hover:bg-white/30 transition"
-                >
-                    Start Task
-                </Link>
+        <AdminLayout>
+            <h1 className="text-2xl font-bold mb-4">You're logged in!</h1>
+
+            <div className="bg-white p-10 rounded-xl w-[500px] mx-auto text-center shadow">
+                <h2 className="text-xl font-bold mb-6">Dashboard</h2>
+
+                <div className="flex justify-center gap-6">
+                    <a
+                        href="/task-logger"
+                        className="px-6 py-3 bg-black text-white rounded-full font-semibold"
+                    >
+                        Task Logger
+                    </a>
+
+                    <a
+                        href="/todo"
+                        className="px-6 py-3 bg-black text-white rounded-full font-semibold"
+                    >
+                        To Do List
+                    </a>
+                </div>
             </div>
-        </div>
+        </AdminLayout>
     );
 }

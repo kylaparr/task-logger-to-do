@@ -6,27 +6,28 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
-    public function up(): void {
-Schema::create('parent_data', function (Blueprint $table) {
-    $table->id();
-    $table->foreignId('user_id')->constrained()->onDelete('cascade'); // owner of parent data
-    $table->string('title');
-    $table->text('description')->nullable();
-    $table->timestamps();
-});
+    public function up(): void
+    {
+        Schema::create('parent_data', function (Blueprint $table) {
+            $table->id();
 
-}
+            // Owner of this ParentData (usually admin)
+            $table->foreignId('user_id')
+                ->constrained()
+                ->cascadeOnDelete();
 
+            // Name/Title of the group/project
+            $table->string('title');
 
-    /**
-     * Reverse the migrations.
-     */
+            // Optional description
+            $table->text('description')->nullable();
+
+            $table->timestamps();
+        });
+    }
+
     public function down(): void
     {
         Schema::dropIfExists('parent_data');
     }
 };
-

@@ -6,27 +6,43 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
-{
-    Schema::create('tasks', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId('parent_data_id')->constrained('parent_data')->onDelete('cascade'); // Parent
-        $table->foreignId('user_id')->constrained()->onDelete('cascade'); // Owner
-        $table->string('title');
-        $table->text('description')->nullable();
-        $table->enum('status', ['To Do', 'In Progress', 'In Review', 'Done', 'Closed'])->default('To Do');
-        $table->enum('priority', ['Low', 'Normal', 'High', 'Urgent'])->default('Normal');
-        $table->timestamps();
-    });
-}
+    {
+        Schema::create('tasks', function (Blueprint $table) {
+            $table->id();
 
+            // Task belongs to the logged-in user
+            $table->foreignId('user_id')
+                ->constrained()
+                ->cascadeOnDelete();
 
-    /**
-     * Reverse the migrations.
-     */
+            // ParentData for admin grouping (optional)
+            $table->foreignId('parent_data_id')
+                ->nullable() // normal users can leave this null
+                ->constrained('parent_data')
+                ->nullOnDelete()
+                ->after('user_id');
+
+            $table->string('title');
+            $table->text('description')->nullable();
+
+            // Task Logger status
+            $table->enum('status', [
+                'To Do',
+                'In Progress',
+                'In Review',
+                'Done',
+                'Closed'
+            ])->default('To Do');
+
+            // To-Do List priority
+            $table->enum('priority', ['Low', 'Normal', 'High', 'Urgent'])
+                ->default('Normal');
+
+            $table->timestamps();
+        });
+    }
+
     public function down(): void
     {
         Schema::dropIfExists('tasks');

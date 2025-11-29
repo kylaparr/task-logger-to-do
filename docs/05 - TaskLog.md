@@ -16,4 +16,4 @@
 <!-- | Title || Status || Priority | -->
 <!-- ------------------------------- -->
 
-- If a specific table row is clicked, it should open a Dialog that contain all the data from a specific row that is clicked.
+- If a specific table row is clicked, it should open a Dialog that contain all the data from a specific row that is clicked.   
